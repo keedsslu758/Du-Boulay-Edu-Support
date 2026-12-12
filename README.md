@@ -33,12 +33,17 @@ A class website with YouTube lesson links, a PDF library and subject chat. The p
 - **Authentication, then Sign In / Providers.** To stop strangers creating accounts, switch off Allow new users to sign up once your class has joined, or share one class sign-up window.
 - To let students post videos too, change `public.is_teacher()` to `true` in the "teachers add videos" policy in `supabase-setup.sql` before running it.
 
+## Notice board
+
+Teachers see a **Post a notice** form above the tabs. Notices show a date and can be pinned to the top. Everyone who visits can read them, signed in or not. To switch this on, run `supabase-notices.sql` once in the Supabase SQL Editor.
+
 ## Files
 
 - `index.html`: the page and its styles
 - `app.js`: sign-in, videos, library and chat
 - `config.js`: Supabase address and publishable key
 - `supabase-setup.sql`: tables, access rules, PDF storage
+- `supabase-notices.sql`: adds the notice board
 - `img/`: banner and classroom pictures
 
 ## If you are stuck as Student

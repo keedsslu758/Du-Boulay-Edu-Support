@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 html{color-scheme:light dark}
+[hidden]{display:none!important}
+img{max-width:100%}
 
 /* Layout: left-aligned masthead with a highlighter mark, tab bar, then one working panel at a time (videos grid, PDF list, chat room). */
 :root{
@@ -176,6 +178,16 @@ textarea{resize:vertical}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* notice board */
+.board{display:grid;gap:14px;margin:0 0 26px}
+.notices{display:grid;gap:12px}
+.notice{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px}
+.notice.pinned{border-color:var(--accent)}
+.notice h3{font-size:1.15rem;line-height:1.25}
+.notice .body{white-space:pre-wrap;overflow-wrap:anywhere}
+.notice time{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pin{background:var(--mark);color:#1a1a1a;border-radius:6px;padding:1px 8px;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+label.check{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:1rem;font-weight:400;color:var(--fg)}
 /* sign-in and avatars */
 .auth{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px;max-width:420px}
 .auth .chips{margin-bottom:2px}
@@ -219,6 +231,25 @@ input[type=email],input[type=password]{width:100%;background:var(--bg);border:1p
       </div>
       <p class="hint" id="auth-hint">Videos and the library are open to everyone. Sign in to join the chat.</p>
     </div>
+  </section>
+
+  <section class="board" id="board" aria-labelledby="board-h" hidden>
+    <div class="panel-head"><h2 id="board-h">Notice board</h2><p>Messages from your teacher.</p></div>
+    <details class="post" id="npost" hidden>
+      <summary>Post a notice</summary>
+      <form id="nform" novalidate>
+        <fieldset id="nfs">
+          <div class="fields">
+            <div class="field wide"><label for="n-title">Title</label><input type="text" id="n-title" maxlength="120" placeholder="Welcome to Mathematics" autocomplete="off"></div>
+            <div class="field wide"><label for="n-body">Message</label><textarea id="n-body" rows="5" maxlength="2000" placeholder="Say hello and explain how to use the site: where to find the videos, how to open handouts, and when to use the chat."></textarea></div>
+            <div class="field wide"><label class="check" for="n-pin"><input type="checkbox" id="n-pin"> Pin to the top</label></div>
+          </div>
+          <div class="actions"><button class="btn" id="n-btn" type="submit">Post notice</button><span class="msg" id="n-msg" role="status"></span></div>
+        </fieldset>
+      </form>
+    </details>
+    <div class="notices" id="notices"></div>
+    <div><button class="quiet" id="n-more" type="button" hidden></button></div>
   </section>
 
   <div class="banner" id="banner" role="status" hidden></div>

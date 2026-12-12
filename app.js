@@ -11,7 +11,7 @@
 
   var sb = null, session = null, profile = null, authMode = 'signin';
   var state = {
-    videos: [], docs: [], msgs: [],
+    videos: [], docs: [], msgs: [], notices: [], noticesError: '', showAllNotices: false,
     loaded: { videos: false, docs: false, msgs: false },
     vSub: 'all', dSub: 'all', channel: 'general', view: 'videos'
   };
@@ -211,7 +211,48 @@
     }));
     if (stickBottom || near) { log.scrollTop = log.scrollHeight; stickBottom = false; }
   }
-  function renderAll() { renderVideos(); renderDocs(); renderChat(); }
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+  }
+  function renderNotices() {
+    var sec = $('board'), box = $('notices'), more = $('n-more'), teacher = isTeacher(), list = state.notices;
+    sec.hidden = !(teacher || list.length);
+    if (sec.hidden) return;
+    if (state.noticesError && teacher) {
+      box.replaceChildren(emptyBox('The notice board needs one more setup step', 'Run supabase-notices.sql in the Supabase SQL Editor. (' + state.noticesError + ')'));
+      more.hidden = true; return;
+    }
+    if (!list.length) {
+      box.replaceChildren(emptyBox('No notices yet', 'Use “Post a notice” to add a welcome message for students.'));
+      more.hidden = true; return;
+    }
+    var shown = state.showAllNotices ? list : list.slice(0, 3);
+    box.replaceChildren.apply(box, shown.map(function (n) {
+      var who = authorName(n);
+      return h('article', { class: 'notice' + (n.pinned ? ' pinned' : '') },
+        h('div', { class: 'meta' },
+          n.pinned ? h('span', { class: 'pin', text: 'Pinned' }) : null,
+          h('time', { datetime: n.created_at, text: fmtDate(n.created_at) }),
+          who ? h('span', { text: 'from ' + who }) : null,
+          h('span', { class: 'grow' }),
+          teacher ? removeBtn(function () { return remove('notices', n.id, loadNotices); }) : null),
+        h('h3', { text: n.title }),
+        h('p', { class: 'body', text: n.body }));
+    }));
+    more.hidden = list.length <= 3;
+    more.textContent = state.showAllNotices ? 'Show fewer notices' : 'Show all ' + list.length + ' notices';
+  }
+  function loadNotices() {
+    return sb.from('notices').select('id,title,body,pinned,author_id,created_at,author:profiles(display_name)')
+      .order('pinned', { ascending: false }).order('created_at', { ascending: false }).limit(50).then(function (r) {
+        if (r.error) { state.noticesError = r.error.message; state.notices = []; }
+        else { state.noticesError = ''; state.notices = r.data || []; }
+        renderNotices();
+      });
+  }
+  $('n-more').addEventListener('click', function () { state.showAllNotices = !state.showAllNotices; renderNotices(); });
+  function renderAll() { renderNotices(); renderVideos(); renderDocs(); renderChat(); }
 
   /* ---------- data ---------- */
   function remove(table, id, reload) {
@@ -287,6 +328,7 @@
       $('s-name').textContent = (profile && profile.display_name) || 'you';
       $('s-role').textContent = teacher ? 'Teacher' : 'Student';
     }
+    $('npost').hidden = !teacher;
     $('vpost').hidden = !teacher;
     $('dpost').hidden = !teacher;
     $('v-ro').hidden = teacher;
@@ -306,6 +348,23 @@
   /* ---------- posting (teachers) ---------- */
   function fillSelect(sel) { sel.replaceChildren.apply(sel, SUBJECTS.map(function (s) { return h('option', { value: s.id, text: s.label }); })); }
   fillSelect($('v-subject')); fillSelect($('d-subject'));
+
+  var noticeBusy = false;
+  $('nform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (noticeBusy || !sb) return;
+    var title = $('n-title').value.trim(), body = $('n-body').value.trim();
+    if (!title) { say('n-msg', 'Add a title for the notice.', true); return; }
+    if (!body) { say('n-msg', 'Write the message students should read.', true); return; }
+    noticeBusy = true; $('n-btn').disabled = true; say('n-msg', 'Posting…');
+    sb.from('notices').insert({ title: title, body: body, pinned: $('n-pin').checked }).then(function (r) {
+      if (r.error) { say('n-msg', errText(r.error), true); return; }
+      $('n-title').value = ''; $('n-body').value = ''; $('n-pin').checked = false;
+      say('n-msg', 'Posted. Everyone who visits can see it now.');
+      return loadNotices();
+    }).catch(function (err) { say('n-msg', errText(err), true); })
+      .then(function () { noticeBusy = false; $('n-btn').disabled = false; });
+  });
 
   $('vform').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -391,12 +450,13 @@
     session = s;
     setTimeout(refreshProfile, 0);
   });
-  loadVideos(); loadDocs();
+  loadVideos(); loadDocs(); loadNotices();
 
-  var reVideos = debounce(loadVideos, 300), reDocs = debounce(loadDocs, 300), reMsgs = debounce(loadMessages, 300);
+  var reVideos = debounce(loadVideos, 300), reDocs = debounce(loadDocs, 300), reMsgs = debounce(loadMessages, 300), reNotices = debounce(loadNotices, 300);
   sb.channel('classroom')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'videos' }, reVideos)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'documents' }, reDocs)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'notices' }, reNotices)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, reMsgs)
     .subscribe();
   setInterval(function () { if (!document.hidden && session && state.view === 'chat') loadMessages(); }, 20000);
