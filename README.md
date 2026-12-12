@@ -40,3 +40,16 @@ A class website with YouTube lesson links, a PDF library and subject chat. The p
 - `config.js`: Supabase address and publishable key
 - `supabase-setup.sql`: tables, access rules, PDF storage
 - `img/`: banner and classroom pictures
+
+## If you are stuck as Student
+
+If you set yourself as a teacher but the site still says Student, or a red notice mentions permissions, run this once in the SQL Editor, then sign out and back in:
+
+```sql
+grant usage on schema public to anon, authenticated;
+grant select on public.videos, public.documents to anon, authenticated;
+grant insert, delete on public.videos, public.documents to authenticated;
+grant select on public.profiles to authenticated;
+grant select, insert, delete on public.messages to authenticated;
+grant update (display_name) on public.profiles to authenticated;
+```

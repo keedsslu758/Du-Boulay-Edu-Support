@@ -106,6 +106,13 @@ create policy "signed-in send messages" on public.messages
 create policy "remove own or any as teacher" on public.messages
   for delete to authenticated using (author_id = auth.uid() or public.is_teacher());
 
+-- Permissions for the web page. Newer Supabase projects do not grant these automatically.
+grant usage on schema public to anon, authenticated;
+grant select on public.videos, public.documents to anon, authenticated;
+grant insert, delete on public.videos, public.documents to authenticated;
+grant select on public.profiles to authenticated;
+grant select, insert, delete on public.messages to authenticated;
+
 -- 4. PDF storage ----------------------------------------------------------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('pdfs', 'pdfs', true, 33554432, array['application/pdf'])

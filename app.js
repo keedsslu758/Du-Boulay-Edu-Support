@@ -223,14 +223,14 @@
   function loadVideos() {
     return sb.from('videos').select('id,video_id,title,note,subject,author_id,created_at,author:profiles(display_name)')
       .order('created_at', { ascending: false }).limit(200).then(function (r) {
-        if (r.error) { banner('Couldn’t load videos. Reload to try again.'); return; }
+        if (r.error) { banner('Couldn’t load videos (' + r.error.message + ').'); return; }
         state.videos = r.data || []; state.loaded.videos = true; renderVideos();
       });
   }
   function loadDocs() {
     return sb.from('documents').select('id,title,subject,file_path,file_name,size_bytes,author_id,created_at,author:profiles(display_name)')
       .order('created_at', { ascending: false }).limit(200).then(function (r) {
-        if (r.error) { banner('Couldn’t load the library. Reload to try again.'); return; }
+        if (r.error) { banner('Couldn’t load the library (' + r.error.message + ').'); return; }
         state.docs = r.data || []; state.loaded.docs = true; renderDocs();
       });
   }
@@ -297,6 +297,7 @@
   function refreshProfile() {
     if (!uid()) { profile = null; state.msgs = []; state.loaded.msgs = false; applyAccess(); renderAll(); return Promise.resolve(); }
     return sb.from('profiles').select('display_name,role').eq('id', uid()).maybeSingle().then(function (r) {
+      if (r && r.error) banner('Couldn’t read your account role (' + r.error.message + '). The database permissions need fixing. See README.md, “If you are stuck as Student”.');
       profile = (r && r.data) || { display_name: 'Student', role: 'student' };
       applyAccess(); renderAll(); loadMessages();
     });
