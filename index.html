@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mr. Du Boulay's Edu Support</title>
+<meta name="description" content="Math lessons, handouts and class chat from Mr. Du Boulay's Edu Support.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+html{color-scheme:light dark}
+
+/* Layout: left-aligned masthead with a highlighter mark, tab bar, then one working panel at a time (videos grid, PDF list, chat room). */
+:root{
+  --bg:#F2F5F6; --surface:#FFFFFF; --surface-2:#E7EDEF; --fg:#13242B; --muted:#4F636B; --line:#D0DBDF;
+  --accent:#0E6B5A; --accent-fg:#FFFFFF; --accent-soft:#D9EEE8; --mark:#F5D547; --danger:#A8231B;
+  --s-math:#DCE6FF; --s-math-fg:#1D3D9A;
+  --s-science:#D6F0E4; --s-science-fg:#0C5A3C;
+  --s-languages:#FBE1E9; --s-languages-fg:#8A1F43;
+  --s-history:#FAEACB; --s-history-fg:#774700;
+  --s-other:#E4E8EB; --s-other-fg:#37454E;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D181D; --surface:#14252C; --surface-2:#1B2F37; --fg:#E5EEF0; --muted:#9BB0B8; --line:#2A424C;
+    --accent:#4FC9AA; --accent-fg:#06221B; --accent-soft:#173B34; --mark:#B89A1C; --danger:#FF9A90;
+    --s-math:#1E2C57; --s-math-fg:#BCCDFF;
+    --s-science:#14382B; --s-science-fg:#9DE2C4;
+    --s-languages:#4A1D2C; --s-languages-fg:#FFBACD;
+    --s-history:#4A3612; --s-history-fg:#F5D18C;
+    --s-other:#25323A; --s-other-fg:#B9C7CE;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D181D; --surface:#14252C; --surface-2:#1B2F37; --fg:#E5EEF0; --muted:#9BB0B8; --line:#2A424C;
+  --accent:#4FC9AA; --accent-fg:#06221B; --accent-soft:#173B34; --mark:#B89A1C; --danger:#FF9A90;
+  --s-math:#1E2C57; --s-math-fg:#BCCDFF;
+  --s-science:#14382B; --s-science-fg:#9DE2C4;
+  --s-languages:#4A1D2C; --s-languages-fg:#FFBACD;
+  --s-history:#4A3612; --s-history-fg:#F5D18C;
+  --s-other:#25323A; --s-other-fg:#B9C7CE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); font:400 16px/1.5 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:28px 64px;
+}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.s-math{--tint:var(--s-math);--tint-fg:var(--s-math-fg)}
+.s-science{--tint:var(--s-science);--tint-fg:var(--s-science-fg)}
+.s-languages{--tint:var(--s-languages);--tint-fg:var(--s-languages-fg)}
+.s-history{--tint:var(--s-history);--tint-fg:var(--s-history-fg)}
+.s-other,.s-general{--tint:var(--s-other);--tint-fg:var(--s-other-fg)}
+
+/* masthead */
+.masthead{display:flex;flex-wrap:wrap;gap:16px 24px;justify-content:space-between;align-items:flex-end;padding-bottom:20px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(2.1rem,6.5vw,3.4rem);line-height:1.02;font-weight:700;margin-top:6px}
+h1 mark{color:inherit;background:linear-gradient(transparent 56%,var(--mark) 56% 92%,transparent 92%);padding:0 .06em}
+.lede{color:var(--muted);margin-top:10px;max-width:46ch}
+.who{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--muted)}
+.who img{width:30px;height:30px;border-radius:50%;background:var(--surface-2)}
+.who b{color:var(--fg);font-weight:600}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.welcome{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center;margin:20px 0 26px}
+.welcome img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.welcome h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.1;margin-top:6px}
+.welcome .who{margin-top:14px}
+@media (max-width:760px){.welcome{grid-template-columns:1fr}}
+
+/* notices */
+.banner{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:.95rem}
+
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 9px;cursor:pointer;color:var(--muted);font-weight:600;display:flex;gap:8px;align-items:center;white-space:nowrap;margin-bottom:-1px}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.count{font-size:.78rem;background:var(--surface-2);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+
+/* panels */
+.panel{display:grid;gap:20px}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px}
+.panel-head h2{font-size:1.45rem}
+.panel-head p{color:var(--muted);font-size:.95rem}
+
+/* forms */
+.post{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.post summary{cursor:pointer;font-weight:700;font-family:var(--display);font-size:1.05rem;list-style:none;display:flex;align-items:center;gap:8px}
+.post summary::-webkit-details-marker{display:none}
+.post summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--accent);color:var(--accent-fg);font-weight:700;line-height:1}
+.post[open] summary::before{content:"\2212"}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.field{display:grid;gap:5px;min-width:0}
+.field.wide{grid-column:1/-1}
+label,.lab{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+input[type=text],input[type=url],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+textarea{resize:vertical}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.quiet{background:none;border:0;padding:4px 6px;border-radius:6px;color:var(--muted);cursor:pointer;font-size:.85rem}
+.quiet:hover{color:var(--fg);background:var(--surface-2)}
+.quiet.warn{color:var(--danger);font-weight:700}
+.msg{font-size:.92rem;color:var(--muted)}
+.msg.err{color:var(--danger)}
+.drop{position:relative;text-transform:none;letter-spacing:0;font-size:1rem;font-weight:400;color:var(--fg);display:grid;place-items:center;text-align:center;gap:4px;border:2px dashed var(--line);border-radius:10px;padding:22px 14px;background:var(--bg);cursor:pointer}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop strong{font-family:var(--display)}
+.drop small{color:var(--muted)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;cursor:pointer;font-weight:600;font-size:.92rem}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tag{display:inline-block;background:var(--tint);color:var(--tint-fg);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+
+.empty{border:2px dashed var(--line);border-radius:10px;padding:28px 18px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--fg);font-family:var(--display);font-size:1.1rem;margin-bottom:4px}
+
+/* videos */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.vthumb{position:relative;aspect-ratio:16/9;display:grid;place-items:center;text-decoration:none;color:var(--tint-fg);background-color:var(--tint);
+  background-image:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--tint-fg) 14%,transparent) 23px 24px)}
+.vthumb svg{width:58px;height:58px;transition:transform .15s}
+.vthumb:hover svg{transform:scale(1.08)}
+.vthumb .tl{position:absolute;left:12px;bottom:9px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.vthumb .tr{position:absolute;right:12px;bottom:9px;font-size:.74rem;font-weight:600}
+.vbody{padding:12px 14px 10px;display:grid;gap:6px;flex:1;align-content:start}
+.vbody h3{font-size:1.05rem;line-height:1.25}
+.vbody .note{color:var(--muted);font-size:.93rem;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--muted);font-size:.84rem;margin-top:2px}
+.meta .grow{flex:1}
+
+/* library */
+.doclist{display:grid;gap:10px}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.badge{width:44px;height:54px;border:2px solid var(--accent);border-radius:6px;display:grid;place-items:center;color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.06em;flex:none}
+.doc .main{flex:1 1 220px;min-width:0;display:grid;gap:3px}
+.doc h3{font-size:1.05rem;overflow-wrap:anywhere}
+.doc a.open{color:var(--accent);font-weight:700;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:7px 14px}
+.doc a.open:hover{background:var(--accent-soft)}
+
+/* chat */
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;height:min(68vh,640px);min-height:420px;overflow:hidden}
+.chat .chips{padding:12px 14px;border-bottom:1px solid var(--line)}
+.log{flex:1;overflow-y:auto;padding:14px;display:grid;gap:12px;align-content:start}
+.m{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+.m .top{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:.84rem;color:var(--muted)}
+.m .top b{color:var(--fg);font-weight:700}
+.m .txt{margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.mine .txt{background:var(--accent-soft);border-radius:8px;padding:6px 10px;display:inline-block;max-width:100%}
+.composer{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line);align-items:flex-end}
+.composer textarea{flex:1;resize:none;max-height:140px}
+.composer fieldset{display:flex;gap:10px;align-items:flex-end;width:100%}
+
+@media (max-width:520px){
+  .tab{padding-inline:10px}
+  .vgrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* sign-in and avatars */
+.auth{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px;max-width:420px}
+.auth .chips{margin-bottom:2px}
+.auth .actions{margin-top:4px}
+.hint{color:var(--muted);font-size:.9rem;margin-top:12px;max-width:46ch}
+.sess{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.role{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+.av{width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:.78rem}
+input[type=email],input[type=password]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="sr">Mr. Du Boulay's Edu Support</h1>
+    <img class="hero-img" src="img/banner.jpg" width="1800" height="675" alt="Mr. Du Boulay's Edu Support, Mathematics. Learn, Practice, Excel.">
+  </header>
+
+  <section class="welcome">
+    <img src="img/classroom.jpg" width="1400" height="788" alt="A teacher at a whiteboard explaining fractions to a classroom of students in school uniforms.">
+    <div>
+      <p class="eyebrow">Shared classroom</p>
+      <h2>Learn. Practice. Excel.</h2>
+      <p class="lede">Watch the lesson, grab the handout, ask the question. Everything is saved here for the whole class.</p>
+
+      <div class="sess" id="sess" hidden>
+        <span>Signed in as <b id="s-name"></b></span>
+        <span class="role" id="s-role"></span>
+        <button class="quiet" id="signout" type="button">Sign out</button>
+      </div>
+      <div class="auth" id="auth">
+        <div class="chips" id="a-mode" aria-label="Sign in or create an account"></div>
+        <form id="aform" novalidate>
+          <div class="fields" style="margin-top:0">
+            <div class="field wide" id="a-name-field" hidden><label for="a-name">Name classmates will see</label><input type="text" id="a-name" maxlength="40" autocomplete="nickname"></div>
+            <div class="field wide"><label for="a-email">Email</label><input type="email" id="a-email" autocomplete="email"></div>
+            <div class="field wide"><label for="a-pass">Password</label><input type="password" id="a-pass" autocomplete="current-password"></div>
+          </div>
+          <div class="actions"><button class="btn" id="a-btn" type="submit">Sign in</button><span class="msg" id="a-msg" role="status"></span></div>
+        </form>
+      </div>
+      <p class="hint" id="auth-hint">Videos and the library are open to everyone. Sign in to join the chat.</p>
+    </div>
+  </section>
+
+  <div class="banner" id="banner" role="status" hidden></div>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" id="tab-videos" aria-controls="panel-videos" data-view="videos">Videos <span class="count" id="n-videos">0</span></button>
+    <button class="tab" role="tab" id="tab-library" aria-controls="panel-library" data-view="library">Library <span class="count" id="n-library">0</span></button>
+    <button class="tab" role="tab" id="tab-chat" aria-controls="panel-chat" data-view="chat">Chat</button>
+  </nav>
+
+  <section class="panel" id="panel-videos" role="tabpanel" aria-labelledby="tab-videos">
+    <div class="panel-head"><h2>Video lessons</h2><p>Links open on YouTube in a new tab.</p></div>
+    <p class="msg" id="v-ro">Only teachers can post videos.</p>
+    <details class="post" id="vpost" hidden>
+      <summary>Post a YouTube video</summary>
+      <form id="vform" novalidate>
+        <fieldset id="vfs">
+          <div class="fields">
+            <div class="field wide"><label for="v-url">YouTube link</label><input type="url" id="v-url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off"></div>
+            <div class="field"><label for="v-title">Title</label><input type="text" id="v-title" maxlength="120" placeholder="Solving quadratics by factoring" autocomplete="off"></div>
+            <div class="field"><label for="v-subject">Subject</label><select id="v-subject"></select></div>
+            <div class="field wide"><label for="v-note">Note for the class (optional)</label><textarea id="v-note" rows="2" maxlength="300" placeholder="Watch from 3:20 before Thursday's quiz."></textarea></div>
+          </div>
+          <div class="actions"><button class="btn" id="v-btn" type="submit">Post video</button><span class="msg" id="v-msg" role="status"></span></div>
+        </fieldset>
+      </form>
+    </details>
+    <div class="chips" id="v-chips" aria-label="Filter videos by subject"></div>
+    <div class="vgrid" id="vgrid"></div>
+  </section>
+
+  <section class="panel" id="panel-library" role="tabpanel" aria-labelledby="tab-library" hidden>
+    <div class="panel-head"><h2>PDF library</h2><p>Handouts, worksheets and notes. Files open in a new tab.</p></div>
+    <p class="msg" id="up-note">Only teachers can add PDFs to the library.</p>
+    <details class="post" id="dpost" hidden>
+      <summary>Upload a PDF</summary>
+      <form id="dform" novalidate>
+        <fieldset id="dfs">
+          <div class="fields">
+            <div class="field wide">
+              <span class="lab">PDF file</span>
+              <label class="drop" id="drop" for="d-file">
+                <input type="file" id="d-file" accept="application/pdf,.pdf">
+                <strong id="d-name">Choose a PDF or drop it here</strong>
+                <small>Up to 32 MB</small>
+              </label>
+            </div>
+            <div class="field"><label for="d-title">Title</label><input type="text" id="d-title" maxlength="120" placeholder="Chapter 4 practice set" autocomplete="off"></div>
+            <div class="field"><label for="d-subject">Subject</label><select id="d-subject"></select></div>
+          </div>
+          <div class="actions"><button class="btn" id="d-btn" type="submit">Upload PDF</button><span class="msg" id="d-msg" role="status"></span></div>
+        </fieldset>
+      </form>
+    </details>
+    <div class="chips" id="d-chips" aria-label="Filter documents by subject"></div>
+    <div class="doclist" id="doclist"></div>
+  </section>
+
+  <section class="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+    <div class="panel-head"><h2>Class chat</h2><p>Pick a channel. Messages appear for everyone as they are sent.</p></div>
+    <div class="chat">
+      <div class="chips" id="c-chips" aria-label="Chat channels"></div>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+      <form class="composer" id="cform">
+        <fieldset id="cfs" disabled>
+          <label class="lab" for="c-text" style="position:absolute;left:-9999px">Message</label>
+          <textarea id="c-text" rows="1" maxlength="1000"></textarea>
+          <button class="btn" id="c-btn" type="submit">Send</button>
+        </fieldset>
+      </form>
+    </div>
+    <p class="msg" id="c-msg" role="status"></p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
