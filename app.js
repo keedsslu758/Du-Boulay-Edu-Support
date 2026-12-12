@@ -337,11 +337,12 @@
     $('c-text').placeholder = signedIn ? 'Ask a question or share what helped' : 'Sign in to send messages';
   }
   function refreshProfile() {
-    if (!uid()) { profile = null; state.msgs = []; state.loaded.msgs = false; applyAccess(); renderAll(); return Promise.resolve(); }
+    banner('');
+    if (!uid()) { profile = null; state.msgs = []; state.loaded.msgs = false; applyAccess(); renderAll(); loadVideos(); loadDocs(); loadNotices(); return Promise.resolve(); }
     return sb.from('profiles').select('display_name,role').eq('id', uid()).maybeSingle().then(function (r) {
       if (r && r.error) banner('Couldn’t read your account role (' + r.error.message + '). The database permissions need fixing. See README.md, “If you are stuck as Student”.');
       profile = (r && r.data) || { display_name: 'Student', role: 'student' };
-      applyAccess(); renderAll(); loadMessages();
+      applyAccess(); renderAll(); loadMessages(); loadVideos(); loadDocs(); loadNotices();
     });
   }
 

@@ -58,3 +58,5 @@ grant select on public.profiles to authenticated;
 grant select, insert, delete on public.messages to authenticated;
 grant update (display_name) on public.profiles to authenticated;
 ```
+
+If videos, the library or notices fail to load for visitors who are not signed in with "permission denied for table profiles", run `grant select on public.profiles to anon;` once. It is safe: the row rules still show no profiles to signed-out visitors.

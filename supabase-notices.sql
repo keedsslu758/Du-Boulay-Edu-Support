@@ -20,6 +20,8 @@ create policy "teachers add notices" on public.notices
 create policy "teachers remove notices" on public.notices
   for delete to authenticated using (public.is_teacher());
 
+-- Lets visitors who are not signed in load lists that include author names. Row rules still hide every profile from them.
+grant select on public.profiles to anon;
 grant select on public.notices to anon, authenticated;
 grant insert, delete on public.notices to authenticated;
 
