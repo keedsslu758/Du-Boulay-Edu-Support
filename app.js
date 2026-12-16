@@ -6,7 +6,7 @@
     { id: 'languages', label: 'Languages' }, { id: 'history', label: 'History' }, { id: 'other', label: 'Other' }
   ];
   var CHANNELS = [{ id: 'general', label: 'General' }].concat(SUBJECTS);
-  var VIEWS = ['videos', 'library', 'chat'];
+  var VIEWS = ['videos', 'library', 'chat', 'quizzes'];
   var $ = function (id) { return document.getElementById(id); };
 
   var sb = null, session = null, profile = null, authMode = 'signin';
@@ -113,6 +113,7 @@
       $('tab-' + n).setAttribute('aria-selected', String(n === v));
       $('tab-' + n).tabIndex = n === v ? 0 : -1;
     });
+    if (v === 'quizzes') window.renderEduQuizzes(sb,session,isTeacher());
     if (v === 'chat') { stickBottom = true; renderChat(); if (session) loadMessages(); }
   }
   function go(v) { try { history.replaceState(null, '', '#' + v); } catch (e) { location.hash = v; } showView(v); }
@@ -320,6 +321,7 @@
   $('signout').addEventListener('click', function () { sb.auth.signOut(); });
 
   function applyAccess() {
+    if(state.view === 'quizzes') window.renderEduQuizzes(sb,session,isTeacher());
     var teacher = isTeacher(), signedIn = !!session;
     $('auth').hidden = signedIn;
     $('sess').hidden = !signedIn;
