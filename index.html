@@ -258,6 +258,7 @@ input[type=email],input[type=password]{width:100%;background:var(--bg);border:1p
     <button class="tab" role="tab" id="tab-videos" aria-controls="panel-videos" data-view="videos">Videos <span class="count" id="n-videos">0</span></button>
     <button class="tab" role="tab" id="tab-library" aria-controls="panel-library" data-view="library">Library <span class="count" id="n-library">0</span></button>
     <button class="tab" role="tab" id="tab-chat" aria-controls="panel-chat" data-view="chat">Chat</button>
+  <button class="tab" role="tab" id="tab-quizzes" aria-controls="panel-quizzes" data-view="quizzes">Quizzes</button>
   </nav>
 
   <section class="panel" id="panel-videos" role="tabpanel" aria-labelledby="tab-videos">
@@ -308,6 +309,7 @@ input[type=email],input[type=password]{width:100%;background:var(--bg);border:1p
     <div class="doclist" id="doclist"></div>
   </section>
 
+  <section class="panel" id="panel-quizzes" role="tabpanel" aria-labelledby="tab-quizzes" hidden><div class="panel-head"><h2>Quizzes &amp; Assessments</h2></div><div id="quiz-content"></div></section>
   <section class="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
     <div class="panel-head"><h2>Class chat</h2><p>Pick a channel. Messages appear for everyone as they are sent.</p></div>
     <div class="chat">
@@ -327,6 +329,7 @@ input[type=email],input[type=password]{width:100%;background:var(--bg);border:1p
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
+<script src="quizzes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
