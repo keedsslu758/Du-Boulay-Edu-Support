@@ -1,0 +1,24 @@
+window.renderEduQuizzes=async function(sb,session,teacher){
+const root=document.getElementById('quiz-content'); if(!root)return; root.replaceChildren();
+const el=(tag,text,parent=root)=>{const n=document.createElement(tag);if(text)n.textContent=text;parent.append(n);return n};
+const button=(text,fn,parent=root)=>{const b=el('button',text,parent);b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){el('p',e.message||String(e),parent)}finally{b.disabled=false}};return b};
+const check=r=>{if(r.error)throw Error(r.error.message);return r.data};
+const refresh=()=>window.renderEduQuizzes(sb,session,teacher);
+if(!session||!sb){el('p','Sign in to access quizzes and saved results.');return}
+try{
+if(teacher){
+el('h3','Teacher quiz management');
+const edit=q=>{root.replaceChildren();el('h3',q.id?'Edit quiz':'Create quiz');const field=(label,value,type='text')=>{el('label',label);const n=el('input');n.type=type;n.value=value||'';return n};const title=field('Title',q.title),subject=field('Subject',q.subject),grade=field('Grade',q.grade);
+const local=v=>v?new Date(new Date(v).getTime()-240*60000).toISOString().slice(0,16):'';
+const open=field('Opening (Saint Lucia time)',local(q.opens_at),'datetime-local'),close=field('Closing (Saint Lucia time)',local(q.closes_at),'datetime-local');const pub=field('Published','', 'checkbox');pub.checked=!!q.published;
+el('p','Questions: one per line, separated by | : question | correct answer | wrong answer | wrong answer');const area=el('textarea');area.rows=12;area.style.width='100%';area.value=(q.questions||[]).map(x=>[x.prompt,x.options[x.correct],...x.options.filter((_,i)=>i!==x.correct)].join(' | ')).join('\n');
+button('Save quiz',async()=>{const questions=area.value.trim().split('\n').map(l=>{const a=l.split('|').map(s=>s.trim());if(a.length!==4||a.some(s=>!s))throw Error('Each question needs four nonempty fields.');return {prompt:a[0],options:a.slice(1),correct:0}});const row={title:title.value.trim(),subject:subject.value.trim(),grade:grade.value.trim(),opens_at:open.value?open.value+':00-04:00':null,closes_at:close.value?close.value+':00-04:00':null,published:pub.checked,questions};if(!row.title||!row.subject||!row.grade)throw Error('Complete title, subject and grade.');check(await(q.id?sb.from('edu_quizzes').update(row).eq('id',q.id):sb.from('edu_quizzes').insert(row)));await refresh()});button('Cancel',refresh)};
+button('Create quiz',()=>edit({}));const qs=check(await sb.from('edu_quizzes').select('*'));for(const q of qs){const p=el('div');el('h4',q.title,p);el('p',q.subject+' · Grade '+q.grade+' · '+(q.published?'Published / scheduled':'Draft'),p);button('Edit / schedule',()=>edit(q),p);button('Duplicate',()=>edit({...q,id:null,published:false,title:q.title+' (copy)'}),p)}
+}else{
+const qs=check(await sb.rpc('edu_quiz_list'));if(!qs.length)el('p','No published quizzes yet.');
+for(const q of qs){const p=el('div');el('h3',q.title,p);el('p',q.subject+' · Grade '+q.grade,p);if(!q.available){el('p',q.opens_at&&new Date(q.opens_at)>new Date()?'Opens '+new Date(q.opens_at).toLocaleString():'Closed',p);continue}
+button('Start quiz',async()=>{const questions=check(await sb.rpc('edu_quiz_open',{p_id:q.id}));if(!questions)throw Error('Quiz is not open.');root.replaceChildren();el('h3',q.title);const answers=Array(questions.length).fill(null);const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};shuffle(questions.map((x,i)=>({x,i}))).forEach(({x,i},n)=>{const f=el('fieldset');el('legend',(n+1)+'. '+x.prompt,f);shuffle(x.options.map((v,k)=>({v,k}))).forEach(({v,k})=>{const l=el('label',null,f);l.style.display='block';const input=el('input',null,l);input.type='radio';input.name='quiz-'+i;input.onchange=()=>answers[i]=k;l.append(document.createTextNode(' '+v))})});button('Submit and save',async()=>{if(answers.includes(null))throw Error('Please answer every question.');const result=check(await sb.rpc('edu_quiz_submit',{p_id:q.id,p_answers:answers}));root.replaceChildren();el('h3','Result saved: '+result.score+' / '+result.total+' ('+Math.round(100*result.score/result.total)+'%)');button('Back to quizzes',refresh)});button('Cancel',refresh)},p)}
+}
+el('h3',teacher?'Student results':'My previous attempts');const attempts=check(await sb.from('edu_quiz_attempts').select('*,profiles(display_name)').order('submitted_at',{ascending:false}));if(!attempts.length)el('p','No completed attempts yet.');for(const a of attempts)el('p',(teacher?(a.profiles?.display_name||'Student')+' · ':'')+a.score+'/'+a.total+' · '+Math.round(100*a.score/a.total)+'% · '+new Date(a.submitted_at).toLocaleString());
+}catch(e){el('p','Quiz section: '+e.message)}
+};
