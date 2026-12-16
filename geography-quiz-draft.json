@@ -1,0 +1,258 @@
+{
+  "title": "Geography, Climate and Natural Disasters",
+  "subject": "Social Studies",
+  "grade": "5/6",
+  "status": "draft",
+  "questions": [
+    {
+      "prompt": "Which line divides Earth into Northern and Southern hemispheres?",
+      "options": [
+        "Equator",
+        "Prime Meridian",
+        "Tropic of Cancer"
+      ],
+      "correct": 0,
+      "objective": 1
+    },
+    {
+      "prompt": "Which meridian is at 0° longitude?",
+      "options": [
+        "Prime Meridian",
+        "Equator",
+        "Arctic Circle"
+      ],
+      "correct": 0,
+      "objective": 1
+    },
+    {
+      "prompt": "Which hemisphere contains 20° S?",
+      "options": [
+        "Southern",
+        "Northern",
+        "Eastern"
+      ],
+      "correct": 0,
+      "objective": 1
+    },
+    {
+      "prompt": "Which pair of meridians divides Earth into Eastern and Western hemispheres?",
+      "options": [
+        "0° and 180°",
+        "23.5° N and S",
+        "66.5° N and S"
+      ],
+      "correct": 0,
+      "objective": 1
+    },
+    {
+      "prompt": "Latitude measures distance in degrees in which directions?",
+      "options": [
+        "North and south",
+        "East and west",
+        "Up and down"
+      ],
+      "correct": 0,
+      "objective": 2
+    },
+    {
+      "prompt": "Longitude measures distance in degrees east or west of which line?",
+      "options": [
+        "Prime Meridian",
+        "Equator",
+        "Antarctic Circle"
+      ],
+      "correct": 0,
+      "objective": 2
+    },
+    {
+      "prompt": "Which lines meet at the poles?",
+      "options": [
+        "Longitude",
+        "Latitude",
+        "Tropics"
+      ],
+      "correct": 0,
+      "objective": 2
+    },
+    {
+      "prompt": "A ship travels from 10° N to 20° N along the same meridian. What changes?",
+      "options": [
+        "Latitude only",
+        "Longitude only",
+        "Both"
+      ],
+      "correct": 0,
+      "objective": 2
+    },
+    {
+      "prompt": "Which zone lies between the tropics?",
+      "options": [
+        "Tropical",
+        "Northern temperate",
+        "Southern polar"
+      ],
+      "correct": 0,
+      "objective": 3
+    },
+    {
+      "prompt": "At 45° N, which zone are you in?",
+      "options": [
+        "Northern temperate",
+        "Tropical",
+        "Northern polar"
+      ],
+      "correct": 0,
+      "objective": 3
+    },
+    {
+      "prompt": "At 75° S, which zone are you in?",
+      "options": [
+        "Southern polar",
+        "Southern temperate",
+        "Tropical"
+      ],
+      "correct": 0,
+      "objective": 3
+    },
+    {
+      "prompt": "Which zone lies between 23.5° S and 66.5° S?",
+      "options": [
+        "Southern temperate",
+        "Northern temperate",
+        "Southern polar"
+      ],
+      "correct": 0,
+      "objective": 3
+    },
+    {
+      "prompt": "Why are tropical regions generally warm?",
+      "options": [
+        "More direct sunlight",
+        "Longer distance from the Sun",
+        "Less sunlight"
+      ],
+      "correct": 0,
+      "objective": 4
+    },
+    {
+      "prompt": "Which zone generally experiences four distinct seasons?",
+      "options": [
+        "Temperate",
+        "Tropical",
+        "Polar"
+      ],
+      "correct": 0,
+      "objective": 4
+    },
+    {
+      "prompt": "When it is summer in the Northern Hemisphere, what season is it in the Southern Hemisphere?",
+      "options": [
+        "Winter",
+        "Summer",
+        "Autumn"
+      ],
+      "correct": 0,
+      "objective": 4
+    },
+    {
+      "prompt": "Which feature is typical of polar climates?",
+      "options": [
+        "Long cold winters",
+        "Hot weather year-round",
+        "Daily tropical rainfall"
+      ],
+      "correct": 0,
+      "objective": 4
+    },
+    {
+      "prompt": "Which best describes typical Caribbean lowland climate?",
+      "options": [
+        "Warm throughout the year",
+        "Freezing winters",
+        "Cool throughout the year"
+      ],
+      "correct": 0,
+      "objective": 5
+    },
+    {
+      "prompt": "Which months generally form the Caribbean wet season?",
+      "options": [
+        "June to November",
+        "December to May",
+        "January to March"
+      ],
+      "correct": 0,
+      "objective": 5
+    },
+    {
+      "prompt": "When is the Atlantic hurricane season?",
+      "options": [
+        "June 1 to November 30",
+        "January 1 to May 31",
+        "December 1 to March 31"
+      ],
+      "correct": 0,
+      "objective": 5
+    },
+    {
+      "prompt": "Which temperature is typical of a warm Caribbean lowland day?",
+      "options": [
+        "29°C",
+        "9°C",
+        "49°C"
+      ],
+      "correct": 0,
+      "objective": 5
+    },
+    {
+      "prompt": "What should a family do before a hurricane?",
+      "options": [
+        "Prepare supplies and secure loose outdoor items",
+        "Wait until winds peak to shop",
+        "Open all windows"
+      ],
+      "correct": 0,
+      "objective": 6
+    },
+    {
+      "prompt": "What should you do during an earthquake indoors?",
+      "options": [
+        "Drop, cover and hold on",
+        "Run down stairs during shaking",
+        "Stand beside a window"
+      ],
+      "correct": 0,
+      "objective": 6
+    },
+    {
+      "prompt": "A road is covered by floodwater. What should you do?",
+      "options": [
+        "Turn around and find a safe route",
+        "Walk through to check depth",
+        "Drive through quickly"
+      ],
+      "correct": 0,
+      "objective": 6
+    },
+    {
+      "prompt": "Officials order evacuation near a volcano. What should your family do?",
+      "options": [
+        "Follow official evacuation instructions",
+        "Stay to watch the eruption",
+        "Move closer to take photos"
+      ],
+      "correct": 0,
+      "objective": 6
+    },
+    {
+      "prompt": "Heavy rain causes cracks on a steep hillside near your home. What is safest?",
+      "options": [
+        "Move away safely and alert authorities",
+        "Inspect the unstable slope closely",
+        "Wait beside the cracks"
+      ],
+      "correct": 0,
+      "objective": 6
+    }
+  ]
+}
